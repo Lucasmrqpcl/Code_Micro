@@ -1,0 +1,80 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 20px;
+    cursor: pointer;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+  }
+
+  #area {
+    width: 500px;
+    height: 400px;
+    border-radius: 50%; /* Tornando a área circular */
+    border: 5px solid #888;
+    background-color: white;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+  }
+
+  .info {
+    width: 300px;
+    background-color: #fff;
+    border: 2px solid #888;
+    padding: 20px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    font-size: 16px;
+  }
+
+  .micro {
+    position: absolute;
+  }
+
+  /* Bacilo marrom normal */
+  .bacilo-marrom {
+    width: 30px;
+    height: 10px;
+    background-color: brown; /* Cor marrom */
+    border-radius: 5px;
+  }
+
+  /* Bacilo marrom com fundo vermelho */
+  .bacilo-marrom-vermelho {
+    width: 30px;
+    height: 10px;
+    background-color: brown; /* Cor marrom */
+    border-radius: 5px;
+  }
+
+  /* Coco com fundo branco */
+  .coco-vermelho {
+    width: 20px;
+    height: 20px;
+    background-color: red; /* Cor vermelha */
+    border-radius: 50%;
+    border: 3px dotted red;
+    box-sizing: border-box;
+  }
+
+  /* Coco com fundo roxo */
+  .coco-roxo {
+    width: 20px;
+    height: 20px;
+    background-color: rgb(123, 0, 255); /* Cor roxa */
+    border-radius: 50%;
+    border: 3px dotted rgb(179, 0, 255);
+    box-sizing: border-box;
+  }

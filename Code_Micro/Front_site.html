@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <link rel="stylesheet" href="front.css">
+<head>
+  <meta charset="UTF-8">
+  <title>Microrganismos Patogênicos</title>
+</head>
+<body>
+  <h2>Identificação de Bacilos e Cocos</h2>
+  <button onclick="gerarMicros()">Colocar amostras</button>
+
+  <div class="container">
+    <div id="area"></div>
+    <div class="info">
+      <h3>Informações sobre o microrganismo</h3>
+      <p id="informacoes">Clique em "Colocar amostra" para ver as informações aqui.</p>
+    </div>
+  </div>
+
+  <script>
+    function gerarMicros() {
+      const area = document.getElementById('area');
+      const info = document.getElementById('informacoes');
+      area.innerHTML = ''; // Limpar a área antes de gerar
+
+      // Gerar aleatoriamente o tipo de microrganismo: Bacilo marrom normal, bacilo marrom com fundo vermelho, coco roxo ou coco vermelho
+      const tipo = Math.random();
+      let tipoMicro = '';
+      let infoTexto = '';
+      let fundoVermelho = false; // Indica se o fundo será vermelho (gram positivo)
+// O Match vai procurar de forma aleatoria todas as opção abaixo
+// se 0.00 até 0.25 vai atribuir  
+if (tipo < 0.25) {
+        tipoMicro = 'bacilo-marrom';
+        infoTexto = `
+            <strong>Bacilo Gram Negativo:</strong> Microrganismos alongados com parede celular espessa, cor marrom, gram-negativos.
+            <strong>Doenças associadas:</strong> Salmonelose, Diarreia, Meningite.
+        `;
+        fundoVermelho = false;
+      } else if (tipo < 0.5) {
+        tipoMicro = 'bacilo-marrom-vermelho';
+        infoTexto = `
+            <strong>Bacilo Gram Positivo:</strong> Bacilo gram-positivo com fundo vermelho. 
+            <strong>Doenças associadas:</strong> Tétano, Botulismo, Antraz.
+        `;
+        fundoVermelho = true;
+      } else if (tipo < 0.75) {
+        tipoMicro = 'coco-vermelho';
+        infoTexto = `
+            <strong>Coco Gram Negativo:</strong> Microrganismos arredondados com fundo branco, gram-negativos. 
+            <strong>Doenças associadas:</strong> Meningite, Infecção Urinária, Infecção Respiratória.
+        `;
+        fundoVermelho = false;
+      } else {
+        tipoMicro = 'coco-roxo';
+        infoTexto = `
+            <strong>Coco Gram Positivo:</strong> Microrganismos arredondados com fundo roxo, gram-positivos. 
+            <strong>Doenças associadas:</strong> Pneumonia, Meningite, Endocardite, Infecção Urinária.
+        `;
+        fundoVermelho = true;
+      }
+
+      // Se for bacilo marrom com fundo vermelho ou coco roxo, mudar o fundo da área para vermelho
+      if (fundoVermelho) {
+        area.style.backgroundColor = 'rgba(255, 99, 99, 0.5)'; // Fundo vermelho suave
+      } else {
+        area.style.backgroundColor = 'white'; // Fundo branco
+      }
+
+      // Gerar 50 microrganismos
+      for (let i = 0; i < 50; i++) {
+        const micro = document.createElement('div');
+        micro.classList.add('micro', tipoMicro);
+
+        // Posicionar aleatoriamente os microrganismos
+        micro.style.top = Math.random() * 380 + 'px';
+        micro.style.left = Math.random() * 480 + 'px';
+
+        area.appendChild(micro);
+      }
+
+      // Exibir informações sobre os bacilos e cocos
+      info.innerHTML = infoTexto;
+    }
+  </script>
+</body>
+</html>
