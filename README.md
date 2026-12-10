@@ -1,27 +1,25 @@
-🧬 Code_Micro: Cadastro & Game de Cultura de Bactérias
-Este projeto é uma aplicação web experimental que combina um sistema de autenticação client-side com um jogo interativo de simulação de cultura de bactérias. 
-O objetivo foi explorar a manipulação do DOM e a lógica de estados em JavaScript puro (Vanilla JS), HTML5 e CSS3.
+# 🧬 Code_Micro: Registration & Bacteria Culture Game
 
-🕹️ O Projeto
-A aplicação consiste em uma tela de cadastro e login que, ao ser validada, libera o acesso a um mini-game educativo/interativo.
+This experimental web application combines a client-side authentication system with an interactive bacteria-culture simulation game. The goal was to explore DOM manipulation and state logic using plain (Vanilla) JavaScript, HTML5, and CSS3.
 
-Principais Funcionalidades:
-Fluxo de Acesso: Sistema de cadastro e login funcional em memória (client-side).
+## 🕹️ The Project
 
-Integração de Jogo: Após o login, o usuário interage com um jogo de cultura de bactérias.
+The application consists of a registration and login screen that, once validated, grants access to an educational and interactive mini-game.
 
-Design Responsivo: Interface estilizada para garantir a usabilidade em diferentes resoluções.
+### Main Features
 
-🛠️ Tecnologias
-HTML5: Estrutura semântica das telas.
+- **Access flow:** Functional in-memory client-side registration and login system.
+- **Game integration:** After logging in, the user interacts with a bacteria-culture game.
+- **Responsive design:** Styling designed for usability across different screen resolutions.
 
-CSS3: Estilização personalizada e layouts.
+## 🛠️ Technologies
 
-JavaScript (Vanilla): Lógica de autenticação, manipulação de eventos e mecânicas do jogo.
+- **HTML5:** Semantic page structure.
+- **CSS3:** Custom styling and layouts.
+- **JavaScript (Vanilla):** Authentication logic, event handling, and game mechanics.
 
-📂 Estrutura de Arquivos
-Cadastro_Login.html: Interface de entrada do usuário.
+## 📂 File Structure
 
-Front_site.html: Dashboard/Ambiente do jogo pós-autenticação.
-
-front.css / Front_Site_css.css: Arquivos de estilo dedicados para cada contexto da aplicação.
+- `Cadastro_Login.html`: User-entry interface.
+- `Front_site.html`: Dashboard/game environment after authentication.
+- `front.css` / `Front_Site_css.css`: Style files dedicated to each application context.
