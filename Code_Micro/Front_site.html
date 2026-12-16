@@ -1,87 +1,49 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-  <link rel="stylesheet" href="front.css">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Microrganismos Patogênicos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Micro — Laboratório</title>
+  <link rel="stylesheet" href="front.css">
+  <script src="game-core.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <h2>Identificação de Bacilos e Cocos</h2>
-  <button onclick="gerarMicros()">Colocar amostras</button>
-
-  <div class="container">
-    <div id="area"></div>
-    <div class="info">
-      <h3>Informações sobre o microrganismo</h3>
-      <p id="informacoes">Clique em "Colocar amostra" para ver as informações aqui.</p>
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">µ</span> CODE MICRO</a><a class="back-link" href="index.html">← Trocar modo</a></header>
+  <main class="laboratory">
+    <div class="page-heading"><div><span class="eyebrow" id="mode-label">LABORATÓRIO</span><h1 id="page-title">Observe e descubra.</h1><p id="page-description">Explore as características de cada amostra.</p></div><span class="mode-badge" id="mode-badge">Aprender</span></div>
+    <div id="lab-content">
+      <div class="scorebar" id="scorebar" hidden><span class="score-icon" aria-hidden="true">★</span><span id="round-label"></span><span id="score-label"></span><progress id="progress" max="8" value="0" aria-label="Rodadas respondidas"></progress></div>
+      <div class="lab-grid">
+        <section class="sample-panel" aria-labelledby="sample-title">
+          <div class="panel-heading"><h2 id="sample-title">Sua amostra</h2><span class="sample-tag" id="sample-number">CAMPO DE OBSERVAÇÃO</span></div>
+          <div class="microscope-wrap"><span class="scope-label scope-top" aria-hidden="true">ZOOM 400×</span><div id="area" role="img" aria-label="Campo de observação sem amostra"><span class="empty-state"><span class="empty-icon" aria-hidden="true">✦</span>Seu próximo<br>descobrimento começa aqui.</span></div><span class="scope-label scope-bottom" aria-hidden="true">CAMPO A</span></div>
+          <p class="sample-caption">Representação esquemática de uma coloração de Gram.</p>
+          <button class="primary-button" id="generate" type="button">Colocar amostra <span aria-hidden="true">↻</span></button>
+        </section>
+        <section class="info-panel" id="learning" aria-labelledby="learning-title">
+          <span class="eyebrow">UM OLHAR MAIS DE PERTO</span><h2 id="learning-title">O que você está vendo?</h2>
+          <div id="informacoes" aria-live="polite"><p>Clique em <strong>Colocar amostra</strong> para conhecer uma das quatro combinações de formato e coloração.</p></div>
+          <div class="reference"><h3>Guia de observação</h3><p><strong>Bacilos</strong> têm formato alongado, de bastonete.<br><strong>Cocos</strong> têm formato arredondado.</p><div class="legend"><span><i class="dot positive"></i> Gram positivo: roxo</span><span><i class="dot negative"></i> Gram negativo: rosa</span></div></div>
+        </section>
+        <section class="info-panel" id="quiz" aria-labelledby="quiz-title" hidden>
+          <span class="eyebrow">CONFIE NO SEU OLHAR</span><h2 id="quiz-title" tabindex="-1">Identifique a amostra</h2><p>Observe o formato e a cor das bactérias antes de responder.</p>
+          <form id="answer-form">
+            <fieldset><legend>1. Qual é o formato?</legend><div class="answer-options"><label><input type="radio" name="shape" value="bacilo" required><span>Bacilo</span></label><label><input type="radio" name="shape" value="coco" required><span>Coco</span></label></div></fieldset>
+            <fieldset><legend>2. Qual é a coloração de Gram?</legend><div class="answer-options"><label><input type="radio" name="gram" value="positivo" required><span>Gram positivo</span></label><label><input type="radio" name="gram" value="negativo" required><span>Gram negativo</span></label></div></fieldset>
+            <button class="primary-button" id="check" type="submit">Conferir resposta</button>
+          </form>
+          <div class="feedback" id="feedback" role="status" hidden></div>
+          <button class="primary-button" id="next" type="button" hidden>Próxima amostra →</button>
+        </section>
+      </div>
     </div>
-  </div>
-
-  <script>
-    function gerarMicros() {
-      const area = document.getElementById('area');
-      const info = document.getElementById('informacoes');
-      area.innerHTML = ''; // Limpar a área antes de gerar
-
-      // Gerar aleatoriamente o tipo de microrganismo: Bacilo marrom normal, bacilo marrom com fundo vermelho, coco roxo ou coco vermelho
-      const tipo = Math.random();
-      let tipoMicro = '';
-      let infoTexto = '';
-      let fundoVermelho = false; // Indica se o fundo será vermelho (gram positivo)
-// O Match vai procurar de forma aleatoria todas as opção abaixo
-// se 0.00 até 0.25 vai atribuir  
-if (tipo < 0.25) {
-        tipoMicro = 'bacilo-marrom';
-        infoTexto = `
-            <strong>Bacilo Gram Negativo:</strong> Microrganismos alongados com parede celular espessa, cor marrom, gram-negativos.
-            <strong>Doenças associadas:</strong> Salmonelose, Diarreia, Meningite.
-        `;
-        fundoVermelho = false;
-      } else if (tipo < 0.5) {
-        tipoMicro = 'bacilo-marrom-vermelho';
-        infoTexto = `
-            <strong>Bacilo Gram Positivo:</strong> Bacilo gram-positivo com fundo vermelho. 
-            <strong>Doenças associadas:</strong> Tétano, Botulismo, Antraz.
-        `;
-        fundoVermelho = true;
-      } else if (tipo < 0.75) {
-        tipoMicro = 'coco-vermelho';
-        infoTexto = `
-            <strong>Coco Gram Negativo:</strong> Microrganismos arredondados com fundo branco, gram-negativos. 
-            <strong>Doenças associadas:</strong> Meningite, Infecção Urinária, Infecção Respiratória.
-        `;
-        fundoVermelho = false;
-      } else {
-        tipoMicro = 'coco-roxo';
-        infoTexto = `
-            <strong>Coco Gram Positivo:</strong> Microrganismos arredondados com fundo roxo, gram-positivos. 
-            <strong>Doenças associadas:</strong> Pneumonia, Meningite, Endocardite, Infecção Urinária.
-        `;
-        fundoVermelho = true;
-      }
-
-      // Se for bacilo marrom com fundo vermelho ou coco roxo, mudar o fundo da área para vermelho
-      if (fundoVermelho) {
-        area.style.backgroundColor = 'rgba(255, 99, 99, 0.5)'; // Fundo vermelho suave
-      } else {
-        area.style.backgroundColor = 'white'; // Fundo branco
-      }
-
-      // Gerar 50 microrganismos
-      for (let i = 0; i < 50; i++) {
-        const micro = document.createElement('div');
-        micro.classList.add('micro', tipoMicro);
-
-        // Posicionar aleatoriamente os microrganismos
-        micro.style.top = Math.random() * 380 + 'px';
-        micro.style.left = Math.random() * 480 + 'px';
-
-        area.appendChild(micro);
-      }
-
-      // Exibir informações sobre os bacilos e cocos
-      info.innerHTML = infoTexto;
-    }
-  </script>
+    <section class="result-panel" id="result" aria-labelledby="result-title" hidden>
+      <span class="eyebrow">DESAFIO CONCLUÍDO</span><h2 id="result-title" tabindex="-1">Seu olhar está mais apurado.</h2><p class="final-score" id="final-score"></p><p id="result-message"></p>
+      <div class="result-stats"><p><strong id="shape-score"></strong>Formatos identificados</p><p><strong id="gram-score"></strong>Colorações identificadas</p></div>
+      <div class="result-actions"><button class="primary-button" id="restart" type="button">Jogar novamente</button><a class="secondary-button" href="Front_site.html?modo=aprender">Revisar no modo Aprender</a><a class="back-link" href="index.html">Voltar ao painel</a></div>
+    </section>
+    <p class="source-note">Referência: <a href="https://medlineplus.gov/lab-tests/gram-stain/" target="_blank" rel="noopener noreferrer">MedlinePlus · Coloração de Gram</a></p>
+  </main>
 </body>
 </html>

@@ -1,54 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro e Login - Ciência</title>
-    <link rel="stylesheet" href="Front_Site_css.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=index.html">
+  <title>Code Micro — Escolha seu modo</title>
 </head>
-<body>
-    <div id="bCadastro">
-        <h1><strong>Cadastro</strong></h1>
-        <p>
-            Email <input type="email" id="b1" required> <br>
-            Senha <input  type="password" id="b2" required> <br>
-            <input type="button" value="Cadastrar" onclick="Cadastro()">
-        </p>
-    </div>
-    <div id="bLogin"> 
-        <h1><strong>Login</strong></h1>
-        <p>
-            Email <input type="text" id="b3" required><br>
-            Senha <input type="password" id="b4" required><br>
-            <input id="bt" type="button" value="Login" onclick="Login()">
-        </p>
-    </div>
-    <script>
-        var Login_email = "";
-        var Senha_senha = "";
-
-        function Cadastro() {
-            Login_email = document.getElementById('b1').value;
-            Senha_senha = document.getElementById('b2').value;
-            alert("Cadastro realizado com sucesso!");
-            
-            if (Login_email && Senha_senha) {
-                document.getElementById('bLogin').style.display = 'block';
-                document.getElementById('bCadastro').style.display = 'none';
-            }
-        }
-
-        function Login() {
-            var l1 = document.getElementById('b3').value;
-            var l2 = document.getElementById('b4').value;
-
-            if (Login_email == l1 && Senha_senha == l2) {
-                alert("Conta logada com sucesso!");
-                window.location.href = "Front_site.html"; 
-            } else {
-                alert("Email ou Senha incorretos.");
-            }
-        }
-    </script>
-</body>
+<body><p>O Code Micro agora começa pelo <a href="index.html">painel de modos</a>.</p></body>
 </html>
